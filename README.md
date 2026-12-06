@@ -163,3 +163,8 @@ health check at `/_stcore/health`. `.env` is excluded from the image.
 | `No selectable text was found` | The PDF is scanned; run OCR first. |
 | Quota/auth errors from Gemini | Check key validity, billing, and rate limits in Google AI Studio. |
 | Dependency install fails | Use Python 3.12 or 3.13; older wheels may be missing for brand-new Python releases. |
+
+## License
+
+Released under the [MIT License](LICENSE). You may use, modify, and distribute this
+project freely, provided the copyright notice is retained.
