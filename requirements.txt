@@ -1,0 +1,6 @@
+streamlit>=1.68
+langchain-core>=1.9
+langchain-google-genai>=4.5
+langchain-text-splitters>=1.2
+pypdf>=7.3
+python-dotenv>=1.0
