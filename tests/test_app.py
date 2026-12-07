@@ -12,9 +12,11 @@ class AppSmokeTests(unittest.TestCase):
         app.run()
 
         self.assertEqual(list(app.exception), [])
-        self.assertEqual(app.title[0].value, "PDF Summarizer")
+        self.assertEqual(app.title[0].value, "📄 Gemini PDF Summarizer")
         self.assertEqual(len(app.file_uploader), 1)
         self.assertTrue(app.info)
+        self.assertTrue(any("Style" in select.label for select in app.selectbox))
+        self.assertTrue(any("Output language" in select.label for select in app.selectbox))
 
 
 if __name__ == "__main__":

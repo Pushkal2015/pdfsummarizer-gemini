@@ -6,7 +6,11 @@ produce one coherent summary.
 
 ## Features
 
-- Upload a text-based PDF (up to 25 MB) and preview the extracted text.
+- Upload one or more text-based PDFs (up to 200 MB each) and preview the extracted text.
+- Choose an executive brief, detailed summary, or key takeaways, set a target length and
+  output language, and optionally include action items.
+- Inspect per-document page, word, estimated-token, chunk, strategy, and Gemini API-call
+  counts; use the bundled sample PDF to try the app without an upload.
 - Page-aware text extraction with `pypdf`, then overlapping chunking for the model.
 - Map-reduce summarization: summarize each chunk, then recursively reduce the notes into a
   single summary that fits the model context.
@@ -103,7 +107,7 @@ Streamlit prints a local URL (usually <http://localhost:8501>).
 | `GEMINI_MODEL` | `gemini-3.1-flash-lite` | Any Gemini model that supports `generateContent`. |
 | `GEMINI_API_KEY` in `st.secrets` | — | Used automatically on Streamlit Community Cloud. |
 
-Chunk size, overlap, temperature, and the 25 MB upload limit live in `src/config.py`.
+Chunk size, overlap, temperature, and the 200 MB upload limit live in `src/config.py`.
 
 ## Tests
 
@@ -148,7 +152,7 @@ health check at `/_stcore/health`. `.env` is excluded from the image.
 
 ## Limits and privacy
 
-- Maximum upload size is 25 MB (enforced by Streamlit and by the app).
+- Maximum upload size is 200 MB per file (enforced by Streamlit and by the app).
 - Only selectable text is extracted; OCR is not included.
 - PDF text is sent to Google Gemini when you press **Summarize PDF**. No PDF is stored on
   the server, but the hosting provider and Google may log requests according to their terms.

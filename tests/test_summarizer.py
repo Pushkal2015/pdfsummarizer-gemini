@@ -26,6 +26,15 @@ class SequencedLanguageModel:
         return AIMessage(content=response)
 
 
+class CapturingLanguageModel:
+    def __init__(self):
+        self.messages = []
+
+    def invoke(self, messages):
+        self.messages.append(messages)
+        return AIMessage(content="A concise summary")
+
+
 class SummarizerTests(unittest.TestCase):
     def test_summarizes_chunks_and_reports_map_progress(self):
         llm = FakeLanguageModel()
@@ -43,6 +52,27 @@ class SummarizerTests(unittest.TestCase):
 
         self.assertEqual(summary, "Summary 3")
         self.assertEqual(progress, [(1, 2), (2, 2)])
+
+    def test_applies_output_options_and_reports_api_calls(self):
+        llm = CapturingLanguageModel()
+        calls = []
+
+        summarize_documents(
+            llm,
+            [Document(page_content="Important source text", metadata={"page": 1})],
+            summary_style="Detailed",
+            target_words=700,
+            output_language="French",
+            include_action_items=False,
+            call_callback=calls.append,
+        )
+
+        self.assertEqual(calls, [1, 2])
+        prompt_text = "\n".join(message.content for prompt in llm.messages for message in prompt)
+        self.assertIn("Write in French", prompt_text)
+        self.assertIn("700 words", prompt_text)
+        self.assertIn("thorough summary", prompt_text)
+        self.assertIn("Do not add an action items section", prompt_text)
 
     def test_rejects_empty_chunk_list(self):
         with self.assertRaisesRegex(ValueError, "no PDF text"):
